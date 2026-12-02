@@ -4,361 +4,1366 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meldingsfiche - Feedbackgenerator</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- TAILWIND-INLINE-START -->
     <style>
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+      "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --color-red-50: oklch(97.1% 0.013 17.38);
+    --color-red-800: oklch(44.4% 0.177 26.899);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-300: oklch(87.9% 0.169 91.605);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-600: oklch(66.6% 0.179 58.318);
+    --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-amber-900: oklch(41.4% 0.112 45.904);
+    --color-green-50: oklch(98.2% 0.018 155.826);
+    --color-green-600: oklch(62.7% 0.194 149.214);
+    --color-green-700: oklch(52.7% 0.154 150.069);
+    --color-green-800: oklch(44.8% 0.119 151.328);
+    --color-blue-500: oklch(62.3% 0.214 259.815);
+    --color-blue-600: oklch(54.6% 0.245 262.881);
+    --color-blue-700: oklch(48.8% 0.243 264.376);
+    --color-blue-800: oklch(42.4% 0.199 265.638);
+    --color-blue-900: oklch(37.9% 0.146 265.522);
+    --color-slate-50: oklch(98.4% 0.003 247.858);
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-200: oklch(92.9% 0.013 255.508);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-3xl: 48rem;
+    --container-6xl: 72rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --tracking-tight: -0.025em;
+    --tracking-wider: 0.05em;
+    --leading-tight: 1.25;
+    --leading-snug: 1.375;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .absolute {
+    position: absolute;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .sticky {
+    position: sticky;
+  }
+  .inset-x-0 {
+    inset-inline: 0px;
+  }
+  .top-0 {
+    top: 0px;
+  }
+  .top-2\.5 {
+    top: calc(var(--spacing) * 2.5);
+  }
+  .bottom-0 {
+    bottom: 0px;
+  }
+  .bottom-20 {
+    bottom: calc(var(--spacing) * 20);
+  }
+  .left-1\/2 {
+    left: calc(1 / 2 * 100%);
+  }
+  .left-3 {
+    left: calc(var(--spacing) * 3);
+  }
+  .z-30 {
+    z-index: 30;
+  }
+  .z-40 {
+    z-index: 40;
+  }
+  .container {
+    width: 100%;
+    @media (width >= 40rem) {
+      max-width: 40rem;
+    }
+    @media (width >= 48rem) {
+      max-width: 48rem;
+    }
+    @media (width >= 64rem) {
+      max-width: 64rem;
+    }
+    @media (width >= 80rem) {
+      max-width: 80rem;
+    }
+    @media (width >= 96rem) {
+      max-width: 96rem;
+    }
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .-mt-1 {
+    margin-top: calc(var(--spacing) * -1);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-1\.5 {
+    margin-bottom: calc(var(--spacing) * 1.5);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .h-2\.5 {
+    height: calc(var(--spacing) * 2.5);
+  }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+  .h-5 {
+    height: calc(var(--spacing) * 5);
+  }
+  .min-h-\[40px\] {
+    min-height: 40px;
+  }
+  .w-2\.5 {
+    width: calc(var(--spacing) * 2.5);
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+  .w-5 {
+    width: calc(var(--spacing) * 5);
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-3xl {
+    max-width: var(--container-3xl);
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .-translate-x-1\/2 {
+    --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .rotate-180 {
+    rotate: 180deg;
+  }
+  .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.space-y-2\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-3 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-4 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-x-2\.5 > :not(:last-child)) {
+    --tw-space-x-reverse: 0;
+    margin-inline-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-x-reverse));
+    margin-inline-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-x-reverse)));
+  }
+  :where(.divide-y > :not(:last-child)) {
+    --tw-divide-y-reverse: 0;
+    border-bottom-style: var(--tw-border-style);
+    border-top-style: var(--tw-border-style);
+    border-top-width: calc(1px * var(--tw-divide-y-reverse));
+    border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
+  }
+  :where(.divide-slate-100 > :not(:last-child)) {
+    border-color: var(--color-slate-100);
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-2 {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-amber-300 {
+    border-color: var(--color-amber-300);
+  }
+  .border-amber-400 {
+    border-color: var(--color-amber-400);
+  }
+  .border-blue-800 {
+    border-color: var(--color-blue-800);
+  }
+  .border-blue-900\/15 {
+    border-color: color-mix(in srgb, oklch(37.9% 0.146 265.522) 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-blue-900) 15%, transparent);
+    }
+  }
+  .border-slate-100 {
+    border-color: var(--color-slate-100);
+  }
+  .border-slate-200 {
+    border-color: var(--color-slate-200);
+  }
+  .border-slate-300 {
+    border-color: var(--color-slate-300);
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-amber-600 {
+    background-color: var(--color-amber-600);
+  }
+  .bg-blue-700 {
+    background-color: var(--color-blue-700);
+  }
+  .bg-green-600 {
+    background-color: var(--color-green-600);
+  }
+  .bg-green-800 {
+    background-color: var(--color-green-800);
+  }
+  .bg-red-800 {
+    background-color: var(--color-red-800);
+  }
+  .bg-slate-50 {
+    background-color: var(--color-slate-50);
+  }
+  .bg-slate-50\/80 {
+    background-color: color-mix(in srgb, oklch(98.4% 0.003 247.858) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-50) 80%, transparent);
+    }
+  }
+  .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+  .bg-slate-700 {
+    background-color: var(--color-slate-700);
+  }
+  .bg-slate-900 {
+    background-color: var(--color-slate-900);
+  }
+  .bg-white {
+    background-color: var(--color-white);
+  }
+  .bg-white\/95 {
+    background-color: color-mix(in srgb, #fff 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 95%, transparent);
+    }
+  }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-3\.5 {
+    padding: calc(var(--spacing) * 3.5);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .px-1 {
+    padding-inline: var(--spacing);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .pt-0\.5 {
+    padding-top: calc(var(--spacing) * 0.5);
+  }
+  .pt-1 {
+    padding-top: var(--spacing);
+  }
+  .pt-4 {
+    padding-top: calc(var(--spacing) * 4);
+  }
+  .pr-3 {
+    padding-right: calc(var(--spacing) * 3);
+  }
+  .pb-24 {
+    padding-bottom: calc(var(--spacing) * 24);
+  }
+  .pl-1 {
+    padding-left: var(--spacing);
+  }
+  .pl-9 {
+    padding-left: calc(var(--spacing) * 9);
+  }
+  .text-left {
+    text-align: left;
+  }
+  .align-middle {
+    vertical-align: middle;
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .leading-snug {
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+  .leading-tight {
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
+  .text-amber-900 {
+    color: var(--color-amber-900);
+  }
+  .text-blue-600 {
+    color: var(--color-blue-600);
+  }
+  .text-blue-700 {
+    color: var(--color-blue-700);
+  }
+  .text-slate-100 {
+    color: var(--color-slate-100);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+  .text-slate-800 {
+    color: var(--color-slate-800);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .capitalize {
+    text-transform: capitalize;
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .underline-offset-2 {
+    text-underline-offset: 2px;
+  }
+  .shadow {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-lg {
+    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-md {
+    --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-sm {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-xs {
+    --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .backdrop-blur {
+    --tw-backdrop-blur: blur(8px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-transform {
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  .select-none {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  @media (hover: hover) {
+    .hover\:bg-amber-700:hover {
+      background-color: var(--color-amber-700);
+    }
+    .hover\:bg-blue-800:hover {
+      background-color: var(--color-blue-800);
+    }
+    .hover\:bg-green-50:hover {
+      background-color: var(--color-green-50);
+    }
+    .hover\:bg-green-700:hover {
+      background-color: var(--color-green-700);
+    }
+    .hover\:bg-red-50:hover {
+      background-color: var(--color-red-50);
+    }
+    .hover\:bg-slate-50:hover {
+      background-color: var(--color-slate-50);
+    }
+    .hover\:bg-slate-100:hover {
+      background-color: var(--color-slate-100);
+    }
+    .hover\:bg-slate-600:hover {
+      background-color: var(--color-slate-600);
+    }
+  }
+  .focus\:bg-white:focus {
+    background-color: var(--color-white);
+  }
+  .focus\:ring-2:focus {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .focus\:ring-blue-500:focus {
+    --tw-ring-color: var(--color-blue-500);
+  }
+  .focus\:ring-blue-600:focus {
+    --tw-ring-color: var(--color-blue-600);
+  }
+  .focus\:outline-none:focus {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
+  .active\:bg-blue-900:active {
+    background-color: var(--color-blue-900);
+  }
+  .active\:bg-slate-500:active {
+    background-color: var(--color-slate-500);
+  }
+  .active\:bg-slate-700:active {
+    background-color: var(--color-slate-700);
+  }
+  @media (width >= 40rem) {
+    .sm\:bottom-6 {
+      bottom: calc(var(--spacing) * 6);
+    }
+    .sm\:hidden {
+      display: none;
+    }
+    .sm\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sm\:flex-row {
+      flex-direction: row;
+    }
+    .sm\:items-center {
+      align-items: center;
+    }
+    .sm\:justify-between {
+      justify-content: space-between;
+    }
+    .sm\:px-4 {
+      padding-inline: calc(var(--spacing) * 4);
+    }
+  }
+  @media (width >= 64rem) {
+    .lg\:sticky {
+      position: sticky;
+    }
+    .lg\:top-20 {
+      top: calc(var(--spacing) * 20);
+    }
+    .lg\:grid {
+      display: grid;
+    }
+    .lg\:max-w-6xl {
+      max-width: var(--container-6xl);
+    }
+    .lg\:grid-cols-\[3fr_2fr\] {
+      grid-template-columns: 3fr 2fr;
+    }
+    .lg\:items-start {
+      align-items: flex-start;
+    }
+    .lg\:gap-6 {
+      gap: calc(var(--spacing) * 6);
+    }
+    :where(.lg\:space-y-0 > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: 0;
+      margin-block-end: 0;
+    }
+  }
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-space-x-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-divide-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-space-y-reverse: 0;
+      --tw-space-x-reverse: 0;
+      --tw-divide-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-ease: initial;
+    }
+  }
+}
+
+    </style>
+    <!-- TAILWIND-INLINE-END -->
+    <style>
+        /* Custom scrollbar en mobiele optimalisatie */
         body {
-            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
-        /* Custom scrollbar for smoother look */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+        button:not(:disabled) {
+            cursor: pointer;
         }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+        .accordion-content {
+            transition: max-height 0.25s ease-out;
         }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 3px;
+        /* Hoog contrast actieve knoppen */
+        .btn-pos-active {
+            background-color: #16a34a !important;
+            color: #ffffff !important;
+            border-color: #15803d !important;
+            font-weight: 700;
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
+        .btn-neg-active {
+            background-color: #dc2626 !important;
+            color: #ffffff !important;
+            border-color: #b91c1c !important;
+            font-weight: 700;
+        }
+        .sub-chip-active {
+            background-color: #1e3a8a !important;
+            color: #ffffff !important;
+            border-color: #1e3a8a !important;
+        }
+        .sub-chip-neg-active {
+            background-color: #991b1b !important;
+            color: #ffffff !important;
+            border-color: #991b1b !important;
+        }
+        .sub-chip-pos-active {
+            background-color: #166534 !important;
+            color: #ffffff !important;
+            border-color: #166534 !important;
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col pb-20 lg:pb-0">
+<body class="bg-slate-100 text-slate-800 font-sans pb-24">
 
-    <!-- Top Header -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
-            <div class="flex items-center justify-between w-full sm:w-auto">
-                <div class="flex items-center gap-2.5 sm:gap-3">
-                    <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-sm shrink-0">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                    </div>
-                    <div>
-                        <h1 class="text-base sm:text-xl font-bold text-slate-900 leading-tight">Meldingsfiche - Feedbackgenerator</h1>
-                        <p class="text-[11px] sm:text-sm text-slate-500">Alle niveaus • Basiscompetenties</p>
-                    </div>
-                </div>
-                
-                <!-- Mobile Reset Button -->
-                <button onclick="resetAll()" class="sm:hidden p-2 text-slate-500 hover:text-red-600 bg-slate-100 rounded-xl border border-slate-200" title="Alles wissen">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                    </svg>
-                </button>
+    <!-- Header -->
+    <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+        <div class="max-w-3xl lg:max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div>
+                <h1 class="text-lg font-bold tracking-tight leading-tight">Meldingsfiche</h1>
+                <p class="text-xs text-slate-300">Feedbackgenerator NT2</p>
             </div>
-
-            <!-- Controls: Gender Toggle & Desktop Reset -->
-            <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-between sm:justify-end">
-                <div class="bg-slate-200/80 p-1 rounded-xl flex items-center gap-1 border border-slate-300 w-full sm:w-auto">
-                    <button id="btn-male" onclick="setGender('m')" class="flex-1 sm:flex-none justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-blue-600 text-white shadow-sm ring-1 ring-blue-700 flex items-center gap-1.5">
-                        <span>👨</span> Hij
-                    </button>
-                    <button id="btn-female" onclick="setGender('f')" class="flex-1 sm:flex-none justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 hover:bg-white/60 flex items-center gap-1.5">
-                        <span>👩</span> Zij
-                    </button>
-                    <button id="btn-neutral" onclick="setGender('x')" class="flex-1 sm:flex-none justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 hover:bg-white/60 flex items-center gap-1.5">
-                        <span>🧑</span> X (die/hun)
-                    </button>
-                </div>
-
-                <button onclick="resetAll()" class="hidden sm:flex px-3 py-2 text-sm font-medium text-slate-600 hover:text-red-600 hover:bg-red-50 rounded-xl border border-slate-200 bg-white transition-colors items-center gap-1.5" title="Alles wissen">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                    </svg>
-                    <span>Wissen</span>
-                </button>
-            </div>
+            <button onclick="resetAll()" class="text-xs bg-slate-700 hover:bg-slate-600 active:bg-slate-500 text-slate-100 px-3 py-1.5 rounded-lg font-medium transition">
+                Alles wissen
+            </button>
         </div>
     </header>
 
-    <!-- Main Content Grid -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
-        
-        <!-- Left Column: Compact Hierarchical Criteria Selection -->
-        <div class="lg:col-span-7 space-y-3 sm:space-y-4">
-            <!-- Quick Filter & Collapse/Expand All -->
-            <div class="bg-white p-3 sm:p-4 rounded-2xl shadow-sm border border-slate-200 space-y-2.5">
-                <div class="flex gap-2">
-                    <div class="relative flex-grow">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
-                        <input type="text" id="search-input" onkeyup="filterCriteria()" placeholder="Zoek sleutelwoord (bv. katapult, perfectum, vocalen)..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all">
-                    </div>
-                    <button onclick="toggleAllCategories()" id="btn-toggle-all" class="px-3 py-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl border border-slate-200 whitespace-nowrap transition-colors">
-                        Alles inklappen
-                    </button>
-                </div>
-                <div class="flex items-center justify-between text-[11px] sm:text-xs text-slate-500 px-1">
-                    <span>Klik <strong>+</strong> of <strong>-</strong>; sub-opties klappen automatisch uit.</span>
-                    <div class="flex items-center gap-1.5">
-                        <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">+ Behaald</span>
-                        <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold">- Niet</span>
-                    </div>
-                </div>
-            </div>
+    <main class="max-w-3xl lg:max-w-6xl mx-auto px-3 sm:px-4 pt-4 space-y-4 lg:space-y-0 lg:grid lg:grid-cols-[3fr_2fr] lg:gap-6 lg:items-start">
 
-            <!-- Categories Container -->
-            <div id="categories-container" class="space-y-2.5 sm:space-y-3">
-                <!-- Populated by JavaScript -->
+        <!-- Linkerkolom: invullen -->
+        <div class="space-y-4 min-w-0">
+
+        <!-- Melding na herstel van vorige keuzes -->
+        <div id="restoredNotice" class="hidden bg-amber-50 border border-amber-300 text-amber-900 rounded-xl p-3 text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <span>Je vorige keuzes zijn hersteld. De naam van de cursist wordt nooit bewaard</span>
+            <div class="flex gap-2 shrink-0">
+                <button type="button" onclick="resetAll()" class="min-h-[40px] px-3 rounded-lg bg-amber-600 text-white font-semibold text-sm">Begin opnieuw</button>
+                <button type="button" onclick="dismissNotice()" class="min-h-[40px] px-3 rounded-lg border border-amber-400 font-semibold text-sm">Sluiten</button>
             </div>
         </div>
 
-        <!-- Right Column: Live Output & Preview -->
-        <div id="output-section" class="lg:col-span-5 lg:sticky lg:top-24 space-y-4 scroll-mt-24">
-            <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden flex flex-col">
-                <div class="bg-slate-800 text-white px-4 sm:px-5 py-3 flex justify-between items-center">
-                    <div class="flex items-center gap-2">
-                        <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <h2 class="font-semibold text-sm sm:text-base">Tekst Meldingsfiche</h2>
-                    </div>
-                    <span id="word-count" class="text-xs bg-slate-700 text-slate-300 px-2.5 py-1 rounded-full">0 woorden</span>
+        <!-- Stap 1: Cursistgegevens & Module -->
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Naam -->
+                <div>
+                    <label for="studentName" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Naam cursist</label>
+                    <input type="text" id="studentName" oninput="generateFeedback()" placeholder="Bijv. Ahmed of Sara"
+                        class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
                 </div>
 
-                <!-- Optional Context Inputs -->
-                <div class="p-3 sm:p-4 bg-slate-50 border-b border-slate-200 space-y-2.5 sm:space-y-3">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
-                        <div>
-                            <label class="block text-xs font-medium text-slate-600 mb-1">Naam cursist(e) (optioneel)</label>
-                            <input type="text" id="student-name" oninput="generateText()" placeholder="Bv. Ahmed / Sarah" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium text-slate-600 mb-1">Module (niet geslaagd voor)</label>
-                            <select id="module-select" onchange="generateText()" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                <option value="">-- Kies module --</option>
-                                <option value="1.1 Normaal">1.1 Normaal</option>
-                                <option value="1.1 Verkort">1.1 Verkort</option>
-                                <option value="1.1 Verlengd">1.1 Verlengd</option>
-                                <option value="1.2 Normaal">1.2 Normaal</option>
-                                <option value="1.2 Verkort">1.2 Verkort</option>
-                                <option value="1.2 Verlengd">1.2 Verlengd</option>
-                                <option value="2.1 M">2.1 M</option>
-                                <option value="2.1 S">2.1 S</option>
-                                <option value="2.1 M+S">2.1 M+S</option>
-                                <option value="2.2 M">2.2 M</option>
-                                <option value="2.2 S">2.2 S</option>
-                                <option value="2.2 M+S">2.2 M+S</option>
-                                <option value="2.3 M">2.3 M</option>
-                                <option value="2.3 S">2.3 S</option>
-                                <option value="2.3 M+S">2.3 M+S</option>
-                                <option value="2.4 M">2.4 M</option>
-                                <option value="2.4 S">2.4 S</option>
-                                <option value="2.4 M+S">2.4 M+S</option>
-                                <option value="3.1 M">3.1 M</option>
-                                <option value="3.2 S">3.2 S</option>
-                                <option value="4.1 M">4.1 M</option>
-                                <option value="4.2 S">4.2 S</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 items-center">
-                        <div>
-                            <label class="block text-xs font-medium text-slate-600 mb-1">Stijl van de tekst</label>
-                            <select id="tone-select" onchange="generateText()" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                <option value="standard">Vlot & Formeel (Aanbevolen)</option>
-                                <option value="concise">Beknopt (Opsommend)</option>
-                            </select>
-                        </div>
-                        <div class="pt-0 sm:pt-4">
-                            <label class="flex items-center gap-2 cursor-pointer bg-white px-3 py-1.5 rounded-lg border border-slate-300 hover:border-indigo-400 transition-colors select-none">
-                                <input type="checkbox" id="include-feedback-form" checked onchange="generateText()" class="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500">
-                                <span class="text-xs font-medium text-slate-700">Vermeld feedbackformulier in bijlage</span>
-                            </label>
-                        </div>
-                    </div>
+                <!-- Module -->
+                <div>
+                    <label for="moduleSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Module (niet geslaagd)</label>
+                    <select id="moduleSelect" onchange="generateFeedback()"
+                        class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+                        <option value="1.1 Normaal">1.1 Normaal</option>
+                        <option value="1.1 Verkort">1.1 Verkort</option>
+                        <option value="1.1 Verlengd">1.1 Verlengd</option>
+                        <option value="1.2 Normaal">1.2 Normaal</option>
+                        <option value="1.2 Verkort">1.2 Verkort</option>
+                        <option value="1.2 Verlengd">1.2 Verlengd</option>
+                        <option value="2.1 M">2.1 M</option>
+                        <option value="2.1 S">2.1 S</option>
+                        <option value="2.1 M+S">2.1 M+S</option>
+                        <option value="2.2 M">2.2 M</option>
+                        <option value="2.2 S">2.2 S</option>
+                        <option value="2.2 M+S">2.2 M+S</option>
+                        <option value="2.3 M">2.3 M</option>
+                        <option value="2.3 S">2.3 S</option>
+                        <option value="2.3 M+S">2.3 M+S</option>
+                        <option value="2.4 M">2.4 M</option>
+                        <option value="2.4 S">2.4 S</option>
+                        <option value="2.4 M+S">2.4 M+S</option>
+                        <option value="3.1 M">3.1 M</option>
+                        <option value="3.2 S">3.2 S</option>
+                        <option value="4.1 M">4.1 M</option>
+                        <option value="4.2 S">4.2 S</option>
+                    </select>
                 </div>
+            </div>
 
-                <!-- Editable Textarea -->
-                <div class="p-3 sm:p-4 flex-grow">
-                    <textarea id="output-text" rows="11" oninput="updateWordCount()" class="w-full p-3 text-sm sm:text-base text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white leading-relaxed resize-y" placeholder="Kies links de criteria (+) of (-). De feedbacktekst verschijnt hier meteen..."></textarea>
-                    <p class="text-[11px] sm:text-xs text-slate-400 mt-1.5 flex items-center gap-1">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                        </svg>
-                        <span>Je kunt de tekst hierboven nog vrij aanpassen voor je kopieert.</span>
-                    </p>
-                </div>
-
-                <!-- Desktop Action Bar -->
-                <div class="px-4 sm:px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
-                    <button onclick="generateText()" class="px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-xl transition-colors">
-                        Herstel tekst
+            <!-- Opmaak van de feedback -->
+            <div>
+                <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Opmaak feedback</span>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" id="style-text" onclick="setStyle('text')"
+                        class="py-2 px-3 rounded-lg border text-sm font-semibold transition bg-blue-700 text-white border-blue-800 shadow-sm">
+                        Uitgeschreven tekst
                     </button>
-                    <button onclick="copyToClipboard()" class="flex-grow sm:flex-grow-0 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-xs sm:text-sm rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-                        </svg>
-                        <span>Kopieer voor meldingsfiche</span>
+                    <button type="button" id="style-bullets" onclick="setStyle('bullets')"
+                        class="py-2 px-3 rounded-lg border text-sm font-semibold transition bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100">
+                        Bulletpoints
                     </button>
                 </div>
             </div>
 
-            <!-- Toast Notification for Copy -->
-            <div id="toast" class="hidden fixed bottom-20 lg:static left-4 right-4 z-50 bg-emerald-600 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center justify-center gap-2 transition-all">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            <!-- Optie feedbackformulier in bijlage -->
+            <div class="pt-1 border-t border-slate-100">
+                <label class="flex items-center space-x-2.5 cursor-pointer select-none">
+                    <input type="checkbox" id="includeAttachment" checked onchange="generateFeedback()"
+                        class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+                    <span class="text-sm text-slate-700 font-medium">Slotzin over feedbackformulier in bijlage toevoegen</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- Zoekbalk & Alles openen/sluiten -->
+        <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+                <input type="text" id="searchInput" oninput="filterCriteria()" placeholder="Zoek (bijv. inversie, tijd)"
+                    class="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-xl text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                 </svg>
-                <span>Gekopieerd! Plak de tekst nu in de meldingsfiche.</span>
             </div>
+            <button type="button" onclick="toggleAllCategories()" id="toggleAllBtn"
+                class="bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 px-3 py-2 rounded-xl text-xs font-semibold shadow-sm whitespace-nowrap">
+                Alles uitklappen
+            </button>
         </div>
+
+        <p class="text-sm text-slate-600 px-1 leading-relaxed">
+            Klik op een label:
+            1&times; <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-800 align-middle"></span> <strong>werkpunt</strong>,
+            2&times; <span class="inline-block w-2.5 h-2.5 rounded-full bg-green-800 align-middle"></span> <strong>goed</strong>,
+            3&times; wissen
+        </p>
+
+        <!-- Categorieën & Criteria Container -->
+        <div id="categoriesContainer" class="space-y-3"></div>
+
+        </div>
+
+        <!-- Rechterkolom: gegenereerde feedback (blijft in beeld op breed scherm) -->
+        <section id="outputSection" class="bg-white rounded-xl shadow-md border-2 border-blue-900/15 p-4 space-y-3 lg:sticky lg:top-20">
+            <div class="flex items-center justify-between">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">Gegenereerde feedback</h2>
+                <span id="charCount" class="text-xs text-slate-400">0 tekens</span>
+            </div>
+
+            <textarea id="feedbackOutput" rows="10"
+                class="w-full p-3 bg-slate-50 border border-slate-300 rounded-lg text-sm leading-relaxed text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"></textarea>
+            <p class="text-xs text-slate-500 -mt-1">Je kunt de tekst hierboven nog aanpassen voor je kopieert</p>
+
+            <button type="button" id="copyMainBtn" onclick="copyFeedback()"
+                class="w-full py-3 px-4 bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-bold rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                </svg>
+                <span id="copyBtnText">Kopieer voor meldingsfiche</span>
+            </button>
+        </section>
+
     </main>
 
-    <!-- Sticky Bottom Action Bar for Smartphones (< 1024px) -->
-    <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-3 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] z-30 flex items-center justify-center">
-        <button onclick="scrollToOutput()" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 border border-slate-200">
-            <span>👁️ Bekijk en kopieer tekst</span>
-            <span id="mobile-badge" class="bg-indigo-600 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
-        </button>
+    <!-- Mobiele Sticky Navigatiebalk -->
+    <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 p-2.5 sm:hidden z-30 shadow-lg">
+        <div class="flex items-center justify-between gap-3 max-w-3xl mx-auto">
+            <div class="text-xs text-slate-600 font-medium pl-1">
+                <span id="mobileSelectionCount" class="font-bold text-blue-700">0</span> punten geselecteerd
+            </div>
+            <button type="button" onclick="scrollToOutput()"
+                class="bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-lg shadow active:bg-slate-700">
+                Bekijk &amp; kopieer tekst ↓
+            </button>
+        </div>
+    </div>
+
+    <!-- Melding met ongedaan-maken -->
+    <div id="toast" class="hidden fixed left-1/2 -translate-x-1/2 bottom-20 sm:bottom-6 z-40 bg-slate-900 text-white text-sm rounded-xl shadow-lg px-4 py-3 flex items-center gap-4">
+        <span id="toastMsg"></span>
+        <button type="button" id="toastAction" class="font-bold underline underline-offset-2 min-h-[40px] px-1"></button>
     </div>
 
     <script>
-        // State management
-        let gender = 'm'; // 'm' = hij / zijn, 'f' = zij / haar, 'x' = die / hun
-        let selections = {}; // { itemId: { status: 'pos' | 'neg', subs: ['subId1', 'subId2'] } }
-        let expandedItems = {}; // { itemId: true | false }
-        let collapsedCategories = {}; // { catId: true | false }
-        let allCollapsed = false;
-
-        // Comprehensive Hierarchical Rubric Data
+        // Data voor alle categorieën en criteria
         const rubricData = [
             {
                 id: 'inhoud',
-                title: '1. Inhoud',
-                icon: '📝',
+                title: '1. Inhoud & Opdrachtuitvoering',
                 items: [
                     {
-                        id: 'inhoud_opdracht',
-                        label: 'Voldoet aan de opdracht',
-                        pos: '{hij} voldoet aan de opdracht',
-                        neg: 'wat {hij} schrijft, voldoet nog onvoldoende aan de opdracht'
+                        id: 'inhoud_relevant',
+                        label: 'Relevante informatie & inhoud',
+                        posText: 'geeft relevante informatie',
+                        negText: 'geeft te weinig relevante informatie',
+                        subOptions: [
+                            { id: 'inh_deelopdrachten', label: 'deelopdrachten vergeten', posLabel: 'alle deelopdrachten uitgevoerd' },
+                            { id: 'inh_oppervlakkig', label: 'te oppervlakkig', posLabel: 'voldoende diepgang' },
+                            { id: 'inh_naast_kwestie', label: 'antwoordt naast de kwestie', posLabel: 'antwoordt op de vraag' },
+                            { id: 'inh_doelgroep', label: 'geen rekening met doelgroep/register', posLabel: 'houdt rekening met doelgroep en register' }
+                        ]
                     },
                     {
-                        id: 'inhoud_info',
-                        label: 'Genoeg en relevante informatie',
-                        pos: '{hij} geeft genoeg en relevante informatie',
-                        neg: '{hij} geeft nog te weinig relevante informatie'
+                        id: 'inhoud_begrip',
+                        label: 'Begrip van de opdracht / bron',
+                        posText: 'begrijpt de opdracht goed',
+                        negText: 'begrijpt de opdracht of brontekst onvoldoende',
+                        subOptions: [
+                            { id: 'inh_instructie', label: 'instructies niet gevolgd', posLabel: 'volgt de instructies' },
+                            { id: 'inh_kern', label: 'kernboodschap gemist', posLabel: 'begrijpt de kernboodschap' },
+                            { id: 'inh_details', label: 'belangrijke details gemist', posLabel: 'vindt de belangrijke details' }
+                        ]
+                    },
+                    {
+                        id: 'inhoud_lengte',
+                        label: 'Lengte en uitwerking',
+                        posText: 'werkt de opdracht voldoende uitgebreid uit',
+                        negText: 'werkt de opdracht te beperkt uit',
+                        subOptions: [
+                            { id: 'inh_te_kort', label: 'tekst/antwoorden veel te kort', posLabel: 'tekst van voldoende lengte' },
+                            { id: 'inh_argumentatie', label: 'onvoldoende argumentatie', posLabel: 'voldoende argumentatie' }
+                        ]
                     }
                 ]
             },
             {
                 id: 'structuur',
-                title: '2. Structuur',
-                icon: '🏗️',
+                title: '2. Structuur & Samenhang',
                 items: [
                     {
-                        id: 'structuur_logisch',
-                        label: 'Logisch & gestructureerd (inleiding/kern/slot)',
-                        pos: '{hij} schrijft logisch en gestructureerd',
-                        neg: '{hij} bouwt de tekst nog onvoldoende logisch op (inleiding, kern en slot)'
+                        id: 'struct_opbouw',
+                        label: 'Logische opbouw & alinea’s',
+                        posText: 'bouwt de tekst logisch op',
+                        negText: 'schrijft een tekst zonder duidelijke structuur en opbouw',
+                        subOptions: [
+                            { id: 'str_alineas', label: 'geen alinea-indeling', posLabel: 'duidelijke alinea-indeling' },
+                            { id: 'str_inleiding_slot', label: 'inleiding of slot ontbreekt', posLabel: 'inleiding en slot aanwezig' },
+                            { id: 'str_conventies', label: 'tekstconventies niet gerespecteerd', posLabel: 'respecteert de tekstconventies' }
+                        ]
                     },
                     {
-                        id: 'structuur_woorden',
-                        label: 'Gebruik van structuurwoorden',
-                        pos: '{hij} gebruikt passende structuurwoorden voor de samenhang',
-                        neg: '{hij} gebruikt nog te weinig of foutieve structuurwoorden'
-                    },
-                    {
-                        id: 'structuur_layout',
-                        label: 'Duidelijke lay-out & alinea’s',
-                        pos: '{zijn} tekst heeft een duidelijke lay-out met goed afgebakende alinea’s',
-                        neg: 'de tekst mist een duidelijke lay-out en indeling in alinea’s'
+                        id: 'struct_verwijswoorden',
+                        label: 'Samenhang & verwijswoorden',
+                        posText: 'zorgt voor goede samenhang',
+                        negText: 'hebt moeite met samenhang en verwijswoorden',
+                        subOptions: [
+                            { id: 'str_verbindingswoorden', label: 'weinig/foute verbindingswoorden', posLabel: 'correcte verbindingswoorden' },
+                            { id: 'str_verwijzing', label: 'onduidelijke verwijswoorden', posLabel: 'duidelijke verwijswoorden' },
+                            { id: 'str_sprongen', label: 'onsamenhangende gedachtesprongen', posLabel: 'logische overgangen tussen gedachten' }
+                        ]
                     }
                 ]
             },
             {
                 id: 'woordenschat',
                 title: '3. Woordenschat',
-                icon: '📚',
                 items: [
                     {
-                        id: 'ws_basis',
-                        label: 'Basiswoordenschat & variatie',
-                        pos: '{hij} beheerst de basiswoordenschat goed en varieert voldoende',
-                        neg: '{hij} maakt nog te veel fouten tegen de basiswoordenschat',
+                        id: 'ws_bereik',
+                        label: 'Woordenschatbereik & precisie',
+                        posText: 'beschikt over een voldoende uitgebreide woordenschat',
+                        negText: 'maakt nog te veel fouten tegen woordenschat',
+                        negLead: 'maakt nog te veel fouten tegen', negObject: 'woordenschat',
                         subOptions: [
-                            { id: 'ws_beperkt', text: 'beperkte woordenschat' },
-                            { id: 'ws_thema', text: 'woordenschat past niet bij thema' },
-                            { id: 'ws_herhaling', text: 'veel herhaling van dezelfde woorden' }
-                        ]
-                    },
-                    {
-                        id: 'ws_nederlands',
-                        label: 'Alleen Nederlandse woorden',
-                        pos: '{hij} gebruikt consequent Nederlandse woorden',
-                        neg: '{hij} gebruikt nog te veel anderstalige woorden',
-                        subOptions: [
-                            { id: 'ws_engels', text: 'veel woorden uit het Engels' },
-                            { id: 'ws_frans', text: 'woorden uit het Frans' },
-                            { id: 'ws_moedertaal', text: 'interferentie uit de moedertaal' }
-                        ]
-                    },
-                    {
-                        id: 'ws_preposities_artikels',
-                        label: 'Preposities & artikels (de/het)',
-                        pos: '{hij} gebruikt de juiste preposities en artikels',
-                        neg: '{hij} maakt nog vaak fouten tegen preposities en artikels',
-                        subOptions: [
-                            { id: 'ws_prep', text: 'preposities' },
-                            { id: 'ws_art', text: 'artikels (de/het)' }
+                            { id: 'ws_beperkt', label: 'beperkte basiswoordenschat', posLabel: 'voldoende basiswoordenschat' },
+                            { id: 'ws_engels', label: 'veel woorden uit het Engels', posLabel: 'weinig woorden uit het Engels' },
+                            { id: 'ws_moedertaal', label: 'interferentie vanuit andere taal', posLabel: 'weinig interferentie vanuit andere talen' },
+                            { id: 'ws_preposities', label: 'vaste preposities', posLabel: 'correcte vaste preposities' },
+                            { id: 'ws_woordkeuze', label: 'verkeerde woordkeuze / letterlijke vertaling', posLabel: 'juiste woordkeuze' }
                         ]
                     }
                 ]
             },
             {
                 id: 'grammatica',
-                title: '4. Grammatica',
-                icon: '⚙️',
+                title: '4. Grammatica & Zinsbouw',
                 items: [
                     {
-                        id: 'gram_tijd',
-                        label: 'Vorm & tijd van het verbum',
-                        pos: '{hij} past de vorm en tijd van het verbum correct toe',
-                        neg: '{hij} maakt nog te veel fouten tegen de vorm en tijd van het verbum',
+                        id: 'gram_algemeen',
+                        label: 'Grammaticale correctheid',
+                        posText: 'past de grammatica voldoende correct toe',
+                        negText: 'maakt nog te veel fouten tegen grammatica',
+                        negLead: 'maakt nog te veel fouten tegen', negObject: 'grammatica',
                         subOptions: [
-                            { id: 'tijd_presens', text: 'presens' },
-                            { id: 'tijd_perfectum', text: 'vorm perfectum' },
-                            { id: 'tijd_imperfectum', text: 'imperfectum' },
-                            { id: 'tijd_futurum', text: 'futurum' },
-                            { id: 'tijd_plusquam', text: 'plusquamperfectum' }
+                            { id: 'gr_presens', label: 'vorm presens', posLabel: 'correcte vorm presens' },
+                            { id: 'gr_perfectum', label: 'vorm perfectum', posLabel: 'correcte vorm perfectum' },
+                            { id: 'gr_imperfectum', label: 'vorm imperfectum', posLabel: 'correcte vorm imperfectum' },
+                            { id: 'gr_inversie', label: 'inversie', posLabel: 'correcte inversie' },
+                            { id: 'gr_bijzin', label: 'woordvolgorde in de bijzin', posLabel: 'correcte woordvolgorde in de bijzin' },
+                            { id: 'gr_scheiding', label: 'scheidbare werkwoorden', posLabel: 'correct gebruik van scheidbare werkwoorden' },
+                            { id: 'gr_lidwoorden', label: 'de/het en adjectiefbuiging', posLabel: 'correct gebruik van de/het en adjectiefbuiging' },
+                            { id: 'gr_er', label: 'gebruik van er', posLabel: 'correct gebruik van er' },
+                            { id: 'gr_passief', label: 'passiefconstructies', posLabel: 'correcte passiefconstructies' }
                         ]
                     },
                     {
-                        id: 'gram_plaats',
-                        label: 'Plaats van het verbum (inversie / katapult)',
-                        pos: '{hij} zet het verbum op de juiste plaats in hoofd- en bijzin',
-                        neg: 'de plaats van het verbum is nog vaak foutief',
+                        id: 'gram_zinsbouw',
+                        label: 'Zinsbouw & complexiteit',
+                        posText: 'formuleert vlotte en duidelijke zinnen',
+                        negText: 'formuleert vaak stroeve of onvolledige zinnen',
                         subOptions: [
-                            { id: 'plaats_inversie', text: 'inversie in hoofdzin' },
-                            { id: 'plaats_katapult', text: 'katapult in bijzin' },
-                            { id: 'plaats_tang', text: 'tangconstructie' }
-                        ]
-                    },
-                    {
-                        id: 'gram_subject_verbum',
-                        label: 'Subject + verbum & passief',
-                        pos: '{hij} gebruikt altijd een subject en verbum en vormt passieve zinnen correct',
-                        neg: '{hij} maakt nog fouten tegen de zinskern of passieve constructies',
-                        subOptions: [
-                            { id: 'kern_ontbreekt', text: 'ontbrekend subject of verbum' },
-                            { id: 'kern_passief', text: 'vorming van het passief' }
-                        ]
-                    },
-                    {
-                        id: 'gram_rest_pronomina',
-                        label: 'Woordvolgorde rest, pronomina, negatie & adjectief',
-                        pos: '{hij} gebruikt pronomina, negatie en adjectieven meestal correct',
-                        neg: '{hij} maakt nog fouten tegen pronomina, negatie of de verbuiging van het adjectief',
-                        subOptions: [
-                            { id: 'rest_volgorde', text: 'woordvolgorde in de rest' },
-                            { id: 'rest_pronomina', text: 'pronomina' },
-                            { id: 'rest_negatie', text: 'negatie (niet/geen)' },
-                            { id: 'rest_adjectief', text: 'adjectief (-e)' }
+                            { id: 'gr_werkwoord_weg', label: 'ontbrekende werkwoorden', posLabel: 'volledige zinnen met werkwoord' },
+                            { id: 'gr_te_simpel', label: 'enkel heel korte hoofdzinnen', posLabel: 'afwisseling tussen hoofdzinnen en bijzinnen' },
+                            { id: 'gr_onbegrijpelijk', label: 'zinsbouw belemmert het begrip', posLabel: 'zinsbouw is goed te volgen' }
                         ]
                     }
                 ]
@@ -366,442 +1371,537 @@
             {
                 id: 'spelling',
                 title: '5. Spelling & Interpunctie',
-                icon: '✍️',
                 items: [
                     {
-                        id: 'spel_woorden',
-                        label: 'Woordspelling (vocalen, verba, pluralis)',
-                        pos: '{hij} schrijft de meeste woorden foutloos',
-                        neg: '{hij} maakt nog te veel spelfouten',
+                        id: 'spel_algemeen',
+                        label: 'Spelling en leestekens',
+                        posText: 'spelt woorden grotendeels correct',
+                        negText: 'maakt nog veel fouten tegen spelling en interpunctie',
+                        negLead: 'maakt nog veel fouten tegen', negObject: 'spelling en interpunctie',
                         subOptions: [
-                            { id: 'spel_vocalen', text: 'lange en korte vocalen' },
-                            { id: 'spel_verba', text: 'spelling van verba (d/t)' },
-                            { id: 'spel_pluralis', text: 'pluralis / diminutief' },
-                            { id: 'spel_engels', text: 'invloed van het Engels' }
-                        ]
-                    },
-                    {
-                        id: 'spel_leestekens',
-                        label: 'Hoofdletters & leestekens',
-                        pos: '{hij} gebruikt hoofdletters en leestekens correct',
-                        neg: 'het gebruik van leestekens en hoofdletters is nog onvoldoende verzorgd',
-                        subOptions: [
-                            { id: 'spel_hoofdletters', text: 'hoofdletters' },
-                            { id: 'spel_punten', text: 'punten en komma’s' }
+                            { id: 'sp_werkwoorden', label: 'werkwoordspelling', posLabel: 'correcte werkwoordspelling' },
+                            { id: 'sp_klinkers', label: 'klinkers / verdubbeling / verenkeling', posLabel: 'correcte klinkers, verdubbeling en verenkeling' },
+                            { id: 'sp_engels', label: 'veel Engelse schrijfwijze', posLabel: 'weinig Engelse schrijfwijze' },
+                            { id: 'sp_hoofdletters', label: 'hoofdletters en leestekens', posLabel: 'correcte hoofdletters en leestekens' },
+                            { id: 'sp_leesbaarheid', label: 'spelling belemmert de leesbaarheid', posLabel: 'spelling is goed leesbaar' }
                         ]
                     }
                 ]
             },
             {
                 id: 'attitude',
-                title: '6. Efficiëntie & Attitude',
-                icon: '🌟',
+                title: '6. Efficiëntie, Leeshouding & Attitude',
                 items: [
                     {
                         id: 'att_motivatie',
-                        label: 'Motivatie, aanwezigheid & inzet',
-                        pos: '{hij} is gemotiveerd en werkt actief mee in de les',
-                        neg: 'door onvoldoende aanwezigheid of actieve deelname miste {hij} belangrijke oefenkansen',
+                        label: 'Inzet en motivatie',
+                        posText: 'bent gemotiveerd',
+                        negText: 'toont onvoldoende inzet tijdens de lessen',
                         subOptions: [
-                            { id: 'att_afwezig', text: 'veel afwezigheden' },
-                            { id: 'att_te_laat', text: 'regelmatig te laat' },
-                            { id: 'att_taken', text: 'taken niet ingediend' }
+                            { id: 'at_afwezig', label: 'veel afwezigheden', posLabel: 'regelmatig aanwezig' },
+                            { id: 'at_huistaak', label: 'taken niet of te laat ingediend', posLabel: 'dient taken tijdig in' },
+                            { id: 'at_participatie', label: 'beperkte actieve deelname', posLabel: 'neemt actief deel' }
                         ]
                     },
                     {
-                        id: 'att_toon',
-                        label: 'Toon, vlotheid & schrijfdurf',
-                        pos: '{hij} toont schrijfdurf en hanteert een passende toon',
-                        neg: 'de toon van de tekst sluit nog onvoldoende aan bij de tekstsoort'
+                        id: 'att_strategie',
+                        label: 'Taalleerstrategieën & tijdsbeheer',
+                        posText: 'werkt zelfstandig en efficiënt',
+                        negText: 'hebt moeite met zelfstandig werken en tijdsbeheer',
+                        subOptions: [
+                            { id: 'at_tijd', label: 'tijdsgebrek op de toets', posLabel: 'goed tijdsbeheer op de toets' },
+                            { id: 'at_nalezen', label: 'werk onvoldoende nagelezen', posLabel: 'leest het werk na' },
+                            { id: 'at_hulpmiddelen', label: 'gebruikt woordenboek/hulpmiddelen niet efficiënt', posLabel: 'gebruikt woordenboek en hulpmiddelen efficiënt' }
+                        ]
                     }
                 ]
             }
         ];
 
-        // Render all categories and items
+        // Vaste slotzin (perspectief). Pas hier de tekst aan.
+        const CLOSING_SENTENCE = 'Als je gericht aan deze punten blijft werken, kom je stap voor stap vooruit';
+
+        // Applicatiestatus
+        let state = {
+            style: 'text', // 'text' (uitgeschreven) of 'bullets'
+            openCategories: {
+                inhoud: true,
+                structuur: false,
+                woordenschat: true,
+                grammatica: true,
+                spelling: false,
+                attitude: false
+            },
+            // selections[itemId] = { pos: bool, neg: bool, subs: { subId: 'pos' | 'neg' } }
+            selections: {}
+        };
+
+        // Initialiseer selections object
+        rubricData.forEach(cat => {
+            cat.items.forEach(item => {
+                state.selections[item.id] = { pos: false, neg: false, subs: {} };
+            });
+        });
+
+        // Opmaak instellen
+        function setStyle(st) {
+            state.style = st;
+            ['text', 'bullets'].forEach(opt => {
+                const btn = document.getElementById(`style-${opt}`);
+                if (opt === st) {
+                    btn.className = 'py-2 px-3 rounded-lg border text-sm font-semibold transition bg-blue-700 text-white border-blue-800 shadow-sm';
+                } else {
+                    btn.className = 'py-2 px-3 rounded-lg border text-sm font-semibold transition bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100';
+                }
+            });
+            generateFeedback();
+        }
+
+        // Categorie openen/sluiten
+        function toggleCategory(catId) {
+            state.openCategories[catId] = !state.openCategories[catId];
+            renderCategories();
+        }
+
+        // Alles openen/sluiten
+        function toggleAllCategories() {
+            const anyClosed = Object.values(state.openCategories).some(v => !v);
+            Object.keys(state.openCategories).forEach(k => {
+                state.openCategories[k] = anyClosed;
+            });
+            document.getElementById('toggleAllBtn').textContent = anyClosed ? 'Alles inklappen' : 'Alles uitklappen';
+            renderCategories();
+        }
+
+        // Hoofdcriterium aanklikken: plus en min staan onafhankelijk van elkaar aan of uit
+        function toggleCriterion(itemId, type) {
+            const current = state.selections[itemId];
+            if (current[type]) {
+                // Uitzetten -> ook de subopties van dezelfde kleur wissen
+                current[type] = false;
+                Object.keys(current.subs).forEach(k => {
+                    if (current.subs[k] === type) delete current.subs[k];
+                });
+            } else {
+                current[type] = true;
+            }
+            renderCategories();
+            generateFeedback();
+        }
+
+        // Sub-optie aanklikken: 1x rood, 2x groen, 3x wissen
+        function toggleSubOption(itemId, subId) {
+            const current = state.selections[itemId];
+            const before = current.subs[subId] || null;
+            const after = before === null ? 'neg' : before === 'neg' ? 'pos' : null;
+
+            if (after === null) {
+                delete current.subs[subId];
+            } else {
+                current.subs[subId] = after;
+            }
+
+            // Hoofdknoppen volgen de subopties van de kleuren die net veranderd zijn
+            [before, after].forEach(color => {
+                if (!color) return;
+                current[color] = Object.values(current.subs).includes(color);
+            });
+
+            renderCategories();
+            generateFeedback();
+        }
+
+        // Zoekfilter
+        function filterCriteria() {
+            renderCategories();
+        }
+
+        // Melding met actieknop (bijv. Ongedaan maken)
+        let toastTimer = null;
+        function showToast(message, actionLabel, action) {
+            document.getElementById('toastMsg').textContent = message;
+            const actionBtn = document.getElementById('toastAction');
+            actionBtn.textContent = actionLabel;
+            actionBtn.onclick = action;
+            document.getElementById('toast').classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(hideToast, 8000);
+        }
+        function hideToast() {
+            clearTimeout(toastTimer);
+            document.getElementById('toast').classList.add('hidden');
+        }
+        function dismissNotice() {
+            document.getElementById('restoredNotice').classList.add('hidden');
+        }
+
+        // Alles wissen (met 8 seconden om ongedaan te maken)
+        function resetAll() {
+            const snapshot = {
+                name: document.getElementById('studentName').value,
+                search: document.getElementById('searchInput').value,
+                moduleIndex: document.getElementById('moduleSelect').selectedIndex,
+                attachment: document.getElementById('includeAttachment').checked,
+                selections: JSON.parse(JSON.stringify(state.selections))
+            };
+            const hadContent = snapshot.name.trim() !== '' ||
+                Object.values(state.selections).some(sel => sel.pos || sel.neg);
+
+            document.getElementById('studentName').value = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('moduleSelect').selectedIndex = 0;
+            document.getElementById('includeAttachment').checked = true;
+            Object.keys(state.selections).forEach(k => {
+                state.selections[k] = { pos: false, neg: false, subs: {} };
+            });
+            dismissNotice();
+            renderCategories();
+            generateFeedback();
+
+            if (hadContent) {
+                showToast('Alles gewist', 'Ongedaan maken', () => undoReset(snapshot));
+            }
+        }
+
+        function undoReset(snapshot) {
+            document.getElementById('studentName').value = snapshot.name;
+            document.getElementById('searchInput').value = snapshot.search;
+            document.getElementById('moduleSelect').selectedIndex = snapshot.moduleIndex;
+            document.getElementById('includeAttachment').checked = snapshot.attachment;
+            state.selections = snapshot.selections;
+            hideToast();
+            renderCategories();
+            generateFeedback();
+        }
+
+        // Keuzes bewaren in de browser (nooit de naam of de module van de cursist)
+        const STORAGE_KEY = 'meldingsfiche_v1';
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    style: state.style,
+                    attachment: document.getElementById('includeAttachment').checked,
+                    selections: state.selections
+                }));
+            } catch (e) { /* bewaren lukt niet: geen probleem */ }
+        }
+        // Geeft true terug als er keuzes uit een vorige sessie zijn teruggezet
+        function loadSaved() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return false;
+                const data = JSON.parse(raw);
+                if (data.style === 'bullets') state.style = 'bullets';
+                if (typeof data.attachment === 'boolean') {
+                    document.getElementById('includeAttachment').checked = data.attachment;
+                }
+                let restoredAny = false;
+                rubricData.forEach(cat => cat.items.forEach(item => {
+                    const saved = data.selections && data.selections[item.id];
+                    if (!saved) return;
+                    const subs = {};
+                    item.subOptions.forEach(sub => {
+                        const v = saved.subs && saved.subs[sub.id];
+                        if (v === 'pos' || v === 'neg') subs[sub.id] = v;
+                    });
+                    state.selections[item.id] = { pos: saved.pos === true, neg: saved.neg === true, subs };
+                    if (saved.pos === true || saved.neg === true) restoredAny = true;
+                }));
+                return restoredAny;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        // Render alle categorieën en criteria
         function renderCategories() {
-            const container = document.getElementById('categories-container');
-            if (!container) return;
+            const container = document.getElementById('categoriesContainer');
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
             container.innerHTML = '';
 
-            rubricData.forEach(cat => {
-                const isCollapsed = !!collapsedCategories[cat.id];
-                let posCount = 0;
-                let negCount = 0;
+            let totalSelectedCount = 0;
 
-                cat.items.forEach(item => {
-                    if (selections[item.id]?.status === 'pos') posCount++;
-                    if (selections[item.id]?.status === 'neg') negCount++;
+            rubricData.forEach(cat => {
+                // Filter items indien zoekterm actief is
+                const filteredItems = cat.items.filter(item => {
+                    if (!query) return true;
+                    const inLabel = item.label.toLowerCase().includes(query);
+                    const inSubs = item.subOptions.some(s => s.label.toLowerCase().includes(query));
+                    return inLabel || inSubs;
                 });
 
-                const catCard = document.createElement('div');
-                catCard.className = 'bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition-all category-card';
-                catCard.dataset.catId = cat.id;
+                if (filteredItems.length === 0) return;
 
-                catCard.innerHTML = `
-                    <button type="button" onclick="toggleCategory('${cat.id}')" class="w-full px-4 py-3 bg-slate-50/80 hover:bg-slate-100/80 border-b ${isCollapsed ? 'border-transparent' : 'border-slate-200'} flex items-center justify-between text-left transition-colors">
-                        <div class="flex items-center gap-2.5">
-                            <span class="text-base sm:text-lg">${cat.icon}</span>
-                            <span class="font-bold text-sm sm:text-base text-slate-800">${cat.title}</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            ${posCount > 0 ? `<span class="px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800">+${posCount}</span>` : ''}
-                            ${negCount > 0 ? `<span class="px-2 py-0.5 text-xs font-bold rounded-full bg-rose-100 text-rose-800">-${negCount}</span>` : ''}
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-500 transition-transform ${isCollapsed ? '-rotate-90' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </div>
-                    </button>
-                    <div class="${isCollapsed ? 'hidden' : 'divide-y divide-slate-100'}">
-                        ${cat.items.map(item => renderItemHTML(item)).join('')}
+                // Tel actieve keuzes in deze categorie
+                let catActiveCount = 0;
+                cat.items.forEach(item => {
+                    if (state.selections[item.id].pos || state.selections[item.id].neg) {
+                        catActiveCount++;
+                        totalSelectedCount++;
+                    }
+                });
+
+                const isOpen = query ? true : state.openCategories[cat.id];
+
+                const catCard = document.createElement('div');
+                catCard.className = 'bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden';
+
+                // Categorie Header
+                const headerBtn = document.createElement('button');
+                headerBtn.type = 'button';
+                headerBtn.onclick = () => toggleCategory(cat.id);
+                headerBtn.className = 'w-full px-4 py-3 flex items-center justify-between bg-slate-50/80 hover:bg-slate-100 transition text-left';
+                headerBtn.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-sm text-slate-800">${cat.title}</span>
+                        ${catActiveCount > 0 ? `<span class="bg-blue-700 text-white text-xs font-bold px-2 py-0.5 rounded-full">${catActiveCount}</span>` : ''}
                     </div>
+                    <svg class="w-4 h-4 text-slate-500 transform transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
                 `;
+                catCard.appendChild(headerBtn);
+
+                // Categorie Body
+                if (isOpen) {
+                    const bodyDiv = document.createElement('div');
+                    bodyDiv.className = 'divide-y divide-slate-100';
+
+                    filteredItems.forEach(item => {
+                        const sel = state.selections[item.id];
+                        const itemRow = document.createElement('div');
+                        itemRow.className = 'p-3.5 space-y-2.5';
+
+                        // Bovenste rij: Label + (+/-) knoppen
+                        const topRow = document.createElement('div');
+                        topRow.className = 'flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2';
+                        topRow.innerHTML = `
+                            <span class="text-sm font-medium text-slate-800 leading-snug">${item.label}</span>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" onclick="toggleCriterion('${item.id}', 'pos')"
+                                    title="Goed"
+                                    class="min-h-[40px] px-3 rounded-lg border border-slate-300 bg-slate-50 text-slate-600 hover:bg-green-50 font-semibold text-sm transition flex items-center justify-center gap-1 ${sel.pos ? 'btn-pos-active' : ''}">
+                                    <span aria-hidden="true">+</span> Goed
+                                </button>
+                                <button type="button" onclick="toggleCriterion('${item.id}', 'neg')"
+                                    title="Werkpunt"
+                                    class="min-h-[40px] px-3 rounded-lg border border-slate-300 bg-slate-50 text-slate-600 hover:bg-red-50 font-semibold text-sm transition flex items-center justify-center gap-1 ${sel.neg ? 'btn-neg-active' : ''}">
+                                    <span aria-hidden="true">&minus;</span> Werkpunt
+                                </button>
+                            </div>
+                        `;
+                        itemRow.appendChild(topRow);
+
+                        // Sub-opties chips: rood = aandachtspunt, groen = in orde
+                        if (item.subOptions && item.subOptions.length > 0) {
+                            const subWrap = document.createElement('div');
+                            subWrap.className = 'flex flex-wrap gap-2 pt-0.5';
+
+                            item.subOptions.forEach(sub => {
+                                const subState = sel.subs[sub.id] || null;
+                                const chip = document.createElement('button');
+                                chip.type = 'button';
+                                chip.onclick = () => toggleSubOption(item.id, sub.id);
+                                chip.textContent = (subState === 'pos' ? '+ ' : subState === 'neg' ? '\u2212 ' : '') + sub.label;
+                                chip.className = `text-sm px-3 py-2 rounded-lg border transition ${
+                                    subState === 'neg'
+                                        ? 'sub-chip-neg-active font-semibold shadow-xs'
+                                        : subState === 'pos'
+                                            ? 'sub-chip-pos-active font-semibold shadow-xs'
+                                            : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                                }`;
+                                subWrap.appendChild(chip);
+                            });
+
+                            itemRow.appendChild(subWrap);
+                        }
+
+                        bodyDiv.appendChild(itemRow);
+                    });
+
+                    catCard.appendChild(bodyDiv);
+                }
 
                 container.appendChild(catCard);
             });
 
-            updateMobileBadge();
+            document.getElementById('mobileSelectionCount').textContent = totalSelectedCount;
         }
 
-        // Render a single criterion row + collapsible sub-options
-        function renderItemHTML(item) {
-            const sel = selections[item.id];
-            const status = sel?.status || null;
-            const selectedSubs = sel?.subs || [];
-            const hasSubs = item.subOptions && item.subOptions.length > 0;
-            const isExpanded = !!expandedItems[item.id];
-
-            let rowBg = 'bg-white hover:bg-slate-50/60';
-            if (status === 'pos') rowBg = 'bg-emerald-50/50';
-            if (status === 'neg') rowBg = 'bg-rose-50/50';
-
-            return `
-                <div class="p-3 sm:px-4 transition-colors criterion-row ${rowBg}" data-search="${(item.label + ' ' + (hasSubs ? item.subOptions.map(s => s.text).join(' ') : '')).toLowerCase()}">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex-grow pr-2">
-                            <div class="text-xs sm:text-sm font-medium text-slate-800 leading-snug">${item.label}</div>
-                            ${hasSubs ? `
-                                <button type="button" onclick="toggleExpandItem('${item.id}')" class="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-indigo-600 hover:text-indigo-800">
-                                    <span>${isExpanded ? '▾ Verberg details' : '▸ Kies details'}</span>
-                                    ${selectedSubs.length > 0 ? `<span class="bg-indigo-100 text-indigo-800 px-1.5 py-0.2 rounded-full font-semibold">${selectedSubs.length}</span>` : ''}
-                                </button>
-                            ` : ''}
-                        </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="toggleCriterion('${item.id}', 'pos')" class="w-9 h-9 sm:w-10 sm:h-9 rounded-xl font-bold text-sm transition-all flex items-center justify-center border ${status === 'pos' ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm scale-105' : 'bg-white text-slate-500 border-slate-200 hover:border-emerald-400 hover:text-emerald-600'}" title="Behaald (+)">
-                                +
-                            </button>
-                            <button type="button" onclick="toggleCriterion('${item.id}', 'neg')" class="w-9 h-9 sm:w-10 sm:h-9 rounded-xl font-bold text-sm transition-all flex items-center justify-center border ${status === 'neg' ? 'bg-rose-600 text-white border-rose-700 shadow-sm scale-105' : 'bg-white text-slate-500 border-slate-200 hover:border-rose-400 hover:text-rose-600'}" title="Niet behaald (-)">
-                                -
-                            </button>
-                        </div>
-                    </div>
-                    ${hasSubs && isExpanded ? `
-                        <div class="mt-2.5 pt-2.5 border-t border-slate-200/70 flex flex-wrap gap-1.5 items-center">
-                            ${item.subOptions.map(sub => {
-                                const active = selectedSubs.includes(sub.id);
-                                return `
-                                    <button type="button" onclick="toggleSubOption('${item.id}', '${sub.id}')" class="px-2.5 py-1 rounded-lg text-xs font-medium border transition-all ${active ? 'bg-indigo-600 text-white border-indigo-700 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40'}">
-                                        ${active ? '✓ ' : ''}${sub.text}
-                                    </button>
-                                `;
-                            }).join('')}
-                            ${selectedSubs.length > 0 ? `
-                                <button type="button" onclick="clearSubOptions('${item.id}')" class="px-2 py-1 text-[11px] text-slate-400 hover:text-rose-600 underline ml-1">
-                                    Wis details
-                                </button>
-                            ` : ''}
-                        </div>
-                    ` : ''}
-                </div>
-            `;
-        }
-
-        function toggleCategory(catId) {
-            collapsedCategories[catId] = !collapsedCategories[catId];
-            renderCategories();
-        }
-
-        function toggleAllCategories() {
-            allCollapsed = !allCollapsed;
-            rubricData.forEach(cat => {
-                collapsedCategories[cat.id] = allCollapsed;
-            });
-            const btn = document.getElementById('btn-toggle-all');
-            if (btn) {
-                btn.textContent = allCollapsed ? 'Alles uitklappen' : 'Alles inklappen';
-            }
-            renderCategories();
-        }
-
-        function toggleExpandItem(itemId) {
-            expandedItems[itemId] = !expandedItems[itemId];
-            renderCategories();
-        }
-
-        function toggleCriterion(itemId, status) {
-            const current = selections[itemId];
-            if (current && current.status === status) {
-                delete selections[itemId];
-            } else {
-                selections[itemId] = {
-                    status: status,
-                    explicit: true,
-                    subs: current?.subs || []
-                };
-                expandedItems[itemId] = true;
-            }
-            renderCategories();
-            generateText();
-        }
-
-        function toggleSubOption(itemId, subId) {
-            if (!selections[itemId]) {
-                selections[itemId] = { status: 'neg', explicit: false, subs: [] };
-            }
-            const subs = selections[itemId].subs;
-            const idx = subs.indexOf(subId);
-            if (idx > -1) {
-                subs.splice(idx, 1);
-            } else {
-                subs.push(subId);
-            }
-
-            // Als geen enkel sleutelwoord meer aangevinkt is, verdwijnt de beoordeling (+/-)
-            if (subs.length === 0) {
-                delete selections[itemId];
-            }
-
-            renderCategories();
-            generateText();
-        }
-
-        function clearSubOptions(itemId) {
-            delete selections[itemId];
-            renderCategories();
-            generateText();
-        }
-
-        // Set Gender ('m', 'f', or 'x')
-        function setGender(g) {
-            gender = g;
-            const btnMale = document.getElementById('btn-male');
-            const btnFemale = document.getElementById('btn-female');
-            const btnNeutral = document.getElementById('btn-neutral');
-
-            const inactiveClass = 'flex-1 sm:flex-none justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 hover:bg-white/60 flex items-center gap-1.5';
-
-            btnMale.className = inactiveClass;
-            btnFemale.className = inactiveClass;
-            btnNeutral.className = inactiveClass;
-
-            if (g === 'm') {
-                btnMale.className = 'flex-1 sm:flex-none justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-blue-600 text-white shadow-sm ring-1 ring-blue-700 flex items-center gap-1.5';
-            } else if (g === 'f') {
-                btnFemale.className = 'flex-1 sm:flex-none justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-fuchsia-600 text-white shadow-sm ring-1 ring-fuchsia-700 flex items-center gap-1.5';
-            } else {
-                btnNeutral.className = 'flex-1 sm:flex-none justify-center px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-violet-600 text-white shadow-sm ring-1 ring-violet-700 flex items-center gap-1.5';
-            }
-
-            generateText();
-        }
-
-        // Apply gender pronouns & automatic Dutch grammar/spelling cleanup
-        function applyGenderAndGrammar(str) {
-            const subj = gender === 'm' ? 'hij' : (gender === 'f' ? 'zij' : 'die');
-            const poss = gender === 'm' ? 'zijn' : (gender === 'f' ? 'haar' : 'hun');
-            const obj = gender === 'm' ? 'hem' : (gender === 'f' ? 'haar' : 'hen');
-            const cursist = gender === 'f' ? 'cursiste' : 'cursist';
-
-            let res = str
-                .replace(/\{hij\}/g, subj)
-                .replace(/\{zijn\}/g, poss)
-                .replace(/\{hem\}/g, obj)
-                .replace(/\{cursist\}/g, cursist);
-
-            // Clean spacing and punctuation
-            res = res.replace(/\s+/g, ' ').trim();
-            res = res.replace(/\s+([.,;:!?])/g, '$1');
-            res = res.replace(/\.{2,}/g, '.');
-            return res;
-        }
-
-        function capitalizeFirst(str) {
-            if (!str) return '';
-            return str.charAt(0).toUpperCase() + str.slice(1);
-        }
-
-        function joinWithEn(arr) {
+        // Hulpfunctie: lijst netjes verbinden met komma's en 'en'
+        function joinDutchList(arr) {
             if (arr.length === 0) return '';
             if (arr.length === 1) return arr[0];
             if (arr.length === 2) return `${arr[0]} en ${arr[1]}`;
             return `${arr.slice(0, -1).join(', ')} en ${arr[arr.length - 1]}`;
         }
 
-        // Build formatted phrase for an item including its selected sub-options
-        function buildItemPhrase(item, status, selectedSubIds) {
-            let base = status === 'pos' ? item.pos : item.neg;
-            base = applyGenderAndGrammar(base);
-
-            if (selectedSubIds && selectedSubIds.length > 0 && item.subOptions) {
-                const subTexts = selectedSubIds
-                    .map(sid => item.subOptions.find(s => s.id === sid)?.text)
-                    .filter(Boolean);
-                if (subTexts.length > 0) {
-                    base += ` (${joinWithEn(subTexts)})`;
-                }
-            }
-            return base;
+        // Hoofdletter aan begin van zin
+        function capitalize(str) {
+            if (!str) return '';
+            return str.charAt(0).toUpperCase() + str.slice(1);
         }
 
-        // Main Text Generator
-        function generateText() {
-            const nameRaw = document.getElementById('student-name').value.trim();
-            const moduleVal = document.getElementById('module-select').value;
-            const tone = document.getElementById('tone-select').value;
-            const includeForm = document.getElementById('include-feedback-form').checked;
-            const outputEl = document.getElementById('output-text');
+        // Werkpunten met hetzelfde beginstuk samenvoegen in uitgeschreven tekst:
+        // "maakt nog te veel fouten tegen woordenschat" + "... tegen grammatica"
+        // wordt "maakt nog te veel fouten tegen woordenschat en grammatica"
+        function mergeNegParts(parts) {
+            const result = [];
+            const groups = new Map();
+            parts.forEach(part => {
+                if (!part.lead) { result.push(part.text); return; }
+                if (!groups.has(part.lead)) {
+                    const group = { lead: part.lead, objects: [] };
+                    groups.set(part.lead, group);
+                    result.push(group);
+                }
+                groups.get(part.lead).objects.push(part.object);
+            });
+            return result.map(r => typeof r === 'string' ? r : `${r.lead} ${joinDutchList(r.objects)}`);
+        }
 
-            const cursistLabel = gender === 'f' ? 'De cursiste' : 'De cursist';
-            const namePart = nameRaw ? ` ${capitalizeFirst(nameRaw)}` : '';
-            const modulePart = moduleVal ? `module ${moduleVal}` : 'deze module';
+        // Zinnen opbouwen: tot drie punten in één zin, bij meer krijgt elk punt een eigen zin
+        function buildSentences(phrases, intro) {
+            const parts = phrases.length <= 3 ? [joinDutchList(phrases)] : phrases;
+            return parts.map((part, i) => {
+                const sentence = `je ${part}`;
+                return i === 0 ? `${intro}: ${sentence}.` : `${capitalize(sentence)}.`;
+            }).join(' ');
+        }
+
+        // Genereer de feedbacktekst: resultaat, wat goed gaat, wat beter moet, perspectief
+        function generateFeedback() {
+            const rawName = document.getElementById('studentName').value.trim();
+            const displayName = rawName ? rawName : '[naam]';
+            const moduleVal = document.getElementById('moduleSelect').value;
+            const includeAttachment = document.getElementById('includeAttachment').checked;
+            const bullets = state.style === 'bullets';
 
             const posPhrases = [];
             const negPhrases = [];
+            const negParts = []; // zelfde info, met beginstuk en onderwerp apart (om samen te voegen)
 
             rubricData.forEach(cat => {
                 cat.items.forEach(item => {
-                    const sel = selections[item.id];
-                    if (sel) {
-                        const phrase = buildItemPhrase(item, sel.status, sel.subs);
-                        if (sel.status === 'pos') posPhrases.push(phrase);
-                        if (sel.status === 'neg') negPhrases.push(phrase);
+                    const sel = state.selections[item.id];
+                    if (!sel.pos && !sel.neg) return;
+
+                    const labelsFor = (color) => item.subOptions
+                        .filter(sub => sel.subs[sub.id] === color)
+                        .map(sub => color === 'pos' ? sub.posLabel : sub.label);
+                    const suffix = (labels) => labels.length > 0 ? ` (${labels.join(', ')})` : '';
+
+                    if (sel.pos) posPhrases.push(`${item.posText}${suffix(labelsFor('pos'))}`);
+                    if (sel.neg) {
+                        const detail = suffix(labelsFor('neg'));
+                        negPhrases.push(`${item.negText}${detail}`);
+                        negParts.push({
+                            text: `${item.negText}${detail}`,
+                            lead: item.negLead || null,
+                            object: item.negObject ? `${item.negObject}${detail}` : null
+                        });
                     }
                 });
             });
 
-            let lines = [];
-            lines.push(`${cursistLabel}${namePart} is niet geslaagd voor ${modulePart}.`);
+            // Eind van een zin: punt in uitgeschreven tekst, geen punt bij bulletpoints
+            const end = bullets ? '' : '.';
+            const blocks = [];
 
-            if (posPhrases.length > 0 || negPhrases.length > 0) {
-                lines.push('Redenen:');
+            // 1. Resultaat
+            blocks.push(`${displayName}, je bent niet geslaagd voor module ${moduleVal}${end}`);
 
-                if (tone === 'concise') {
-                    if (posPhrases.length > 0) {
-                        lines.push(`+ Sterke punten: ${posPhrases.join('; ')}.`);
+            if (posPhrases.length === 0 && negPhrases.length === 0) {
+                blocks.push(`Je behaalt de basiscompetenties voor deze module nog niet volledig${end}`);
+            } else {
+                // 2. Wat goed gaat (alleen als er groene punten gekozen zijn)
+                if (posPhrases.length > 0) {
+                    if (bullets) {
+                        blocks.push('Dit gaat al goed\n' + posPhrases.map(t => `- je ${t}`).join('\n'));
+                    } else {
+                        blocks.push(buildSentences(posPhrases, 'Dit gaat al goed'));
                     }
-                    if (negPhrases.length > 0) {
-                        lines.push(`- Aandachtspunten: ${negPhrases.join('; ')}.`);
+                }
+                // 3. Wat beter moet
+                if (negPhrases.length > 0) {
+                    if (bullets) {
+                        blocks.push('Hier moet je nog aan werken\n' + negPhrases.map(t => `- je ${t}`).join('\n'));
+                    } else {
+                        blocks.push(buildSentences(mergeNegParts(negParts), 'Hier moet je nog aan werken'));
                     }
-                } else {
-                    // Vlot & Formeel
-                    if (posPhrases.length > 0 && negPhrases.length > 0) {
-                        const posCombined = capitalizeFirst(joinWithEn(posPhrases));
-                        const firstNeg = negPhrases[0];
-                        lines.push(`${posCombined}, maar ${firstNeg}.`);
-
-                        if (negPhrases.length > 1) {
-                            const restNeg = negPhrases.slice(1);
-                            const connectors = ['Bovendien', 'Daarnaast', 'Verder', 'Ook'];
-                            restNeg.forEach((p, idx) => {
-                                const conn = connectors[idx % connectors.length];
-                                lines.push(`${conn}: ${p}.`);
-                            });
-                        }
-                    } else if (negPhrases.length > 0) {
-                        const firstNeg = capitalizeFirst(negPhrases[0]);
-                        lines.push(`${firstNeg}.`);
-                        if (negPhrases.length > 1) {
-                            const restNeg = negPhrases.slice(1);
-                            lines.push(`Daarnaast geldt dat ${joinWithEn(restNeg)}.`);
-                        }
-                    } else if (posPhrases.length > 0) {
-                        const posCombined = capitalizeFirst(joinWithEn(posPhrases));
-                        lines.push(`${posCombined}, maar de basiscompetenties zijn over het geheel nog onvoldoende behaald.`);
-                    }
+                    // 4. Perspectief: vaste slotzin
+                    blocks.push(`${CLOSING_SENTENCE}${end}`);
                 }
             }
 
-            if (includeForm) {
-                const possForm = gender === 'm' ? 'zijn' : (gender === 'f' ? 'haar' : 'hun');
-                lines.push('');
-                lines.push(`(In bijlage vind je ${possForm} feedbackformulier.)`);
+            // 5. Optioneel: bijlage
+            if (includeAttachment) {
+                blocks.push(`In bijlage vind je jouw feedbackformulier${end}`);
             }
 
-            outputEl.value = lines.join('\n');
-            updateWordCount();
+            const text = blocks.join('\n\n');
+            const outputArea = document.getElementById('feedbackOutput');
+            outputArea.value = text;
+            // Tekstvak groeit mee met de tekst (maximaal 60% van het scherm, daarna scrollen)
+            outputArea.style.height = 'auto';
+            outputArea.style.height = Math.min(outputArea.scrollHeight + 4, Math.round(window.innerHeight * 0.6)) + 'px';
+            document.getElementById('charCount').textContent = `${text.length} tekens`;
+            saveState();
         }
 
-        // Copy to clipboard using execCommand for maximum compatibility
-        function copyToClipboard() {
-            const textarea = document.getElementById('output-text');
-            textarea.select();
-            textarea.setSelectionRange(0, 99999);
+        // Kopieer naar klembord (met terugvaloptie en melding als het mislukt)
+        async function copyFeedback() {
+            const outputArea = document.getElementById('feedbackOutput');
+            outputArea.select();
+            outputArea.setSelectionRange(0, 99999);
+
+            let ok = false;
             try {
-                document.execCommand('copy');
-                showToast();
-            } catch (err) {
-                console.error('Kopiëren mislukt', err);
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(outputArea.value);
+                    ok = true;
+                }
+            } catch (e) { /* probeer de terugvaloptie */ }
+            if (!ok) {
+                try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
             }
+            flashCopyButton(ok);
         }
 
-        function showToast() {
-            const toast = document.getElementById('toast');
-            toast.classList.remove('hidden');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3000);
+        let copyTimer = null;
+        function flashCopyButton(ok) {
+            const btn = document.getElementById('copyMainBtn');
+            const btnText = document.getElementById('copyBtnText');
+            const normal = ['bg-blue-700', 'hover:bg-blue-800'];
+            const success = ['bg-green-600', 'hover:bg-green-700'];
+            const failure = ['bg-amber-600', 'hover:bg-amber-700'];
+
+            [...normal, ...success, ...failure].forEach(c => btn.classList.remove(c));
+            (ok ? success : failure).forEach(c => btn.classList.add(c));
+            btnText.textContent = ok
+                ? 'Gekopieerd naar klembord!'
+                : 'Kopiëren lukt niet: de tekst is geselecteerd, druk op Ctrl+C';
+
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => {
+                [...success, ...failure].forEach(c => btn.classList.remove(c));
+                normal.forEach(c => btn.classList.add(c));
+                btnText.textContent = 'Kopieer voor meldingsfiche';
+            }, ok ? 2000 : 5000);
         }
 
-        // Search / Filter functionality (automatically expands matching categories)
-        function filterCriteria() {
-            const query = document.getElementById('search-input').value.toLowerCase().trim();
-            if (query) {
-                rubricData.forEach(cat => {
-                    collapsedCategories[cat.id] = false;
-                });
-                renderCategories();
-            }
-
-            const rows = document.querySelectorAll('.criterion-row');
-            rows.forEach(row => {
-                const text = row.dataset.search || '';
-                row.style.display = text.includes(query) ? '' : 'none';
-            });
-        }
-
-        function updateWordCount() {
-            const text = document.getElementById('output-text').value.trim();
-            const words = text ? text.split(/\s+/).length : 0;
-            document.getElementById('word-count').textContent = `${words} ${words === 1 ? 'woord' : 'woorden'}`;
-        }
-
-        function updateMobileBadge() {
-            const count = Object.keys(selections).length;
-            const badge = document.getElementById('mobile-badge');
-            if (badge) badge.textContent = count;
-        }
-
+        // Scroll naar output (mobiele knop)
         function scrollToOutput() {
-            const el = document.getElementById('output-section');
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
         }
 
-        function resetAll() {
-            selections = {};
-            expandedItems = {};
-            document.getElementById('student-name').value = '';
-            document.getElementById('module-select').value = '';
-            document.getElementById('search-input').value = '';
-            renderCategories();
-            generateText();
+        // Initiële render bij laden
+        const restored = loadSaved();
+        renderCategories();
+        setStyle(state.style); // zet de opmaakknoppen en genereert de tekst
+        if (restored) {
+            document.getElementById('restoredNotice').classList.remove('hidden');
         }
-
-        // Initialize app on load
-        window.onload = function() {
-            renderCategories();
-            generateText();
-        };
     </script>
 </body>
 </html>
